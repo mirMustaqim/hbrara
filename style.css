@@ -1,0 +1,58 @@
+*{box-sizing:border-box}
+body{margin:0;color:#512b38;background:radial-gradient(ellipse,#fff7ee,transparent 70%),#fbdad8;font-family:Georgia,serif}
+main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 0;overflow:hidden;position:relative}
+small,button,footer{font: bold 12px system-ui;letter-spacing:2px;text-transform:uppercase}
+small{color:#ad435b}
+h1{margin:12px 0 0;font-size:clamp(36px,6vw,72px);font-weight:400;letter-spacing:-.06em;text-align:center}
+em{color:#bf3856}
+button{cursor:pointer;border:none;color:inherit;background:none;padding:0}
+#stage{width:min(80vw,51svh,430px);aspect-ratio:1/1.04;perspective:1100px;position:relative;display:grid;place-items:center;isolation:isolate}
+#book{width:94%;height:65%;position:relative;transform:rotate(-7deg);transition:.55s;box-shadow:0 3px #fff,0 5px #d2bfb3,0 8px white,0 12px #1e658b,0 24px 26px #60352e47;border-radius:5px}
+#cover{position:absolute;inset:0;border-radius:5px;background:linear-gradient(120deg,#0d688f,#51b9db,#075e95);display:grid;place-content:center;color:white;font:italic  clamp(32px,min(10vw,6svh),57px)/.98 Georgia;text-transform:none;letter-spacing:-.055em;text-shadow:1px 2px 2px #124771;overflow:hidden}
+canvas{position:absolute;width:100%;height:100%;mix-blend-mode:overlay}
+#cover span{position:relative}
+#cover:after{content:"";position:absolute;inset:5%;border:1px dashed #fff9;border-radius:4px}
+#cover b{font:normal .55em Georgia;color:#ffb6c5}
+#stage.open #book{height:90%;transform:rotate(0);box-shadow:0 3px white,0 5px #cabdad,0 8px white,0 11px #267ba1,0 24px 35px #60352e38}
+.open #cover,#spread{display:none}
+.open #spread{display:block;position:absolute;inset:0;border:6px solid ivory;border-radius:4px;overflow:hidden;background:var(--sky)}
+#floor{position:absolute;inset:53% 0 0;background:linear-gradient(#0002,transparent 24%),repeating-linear-gradient(90deg,#fff2 0 2px,transparent 3px 10px),var(--ground)}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#pair{transform-origin:50% 75%;animation:pop .72s both}
+@keyframes pop{0%{transform:perspective(400px) rotateX(90deg)}75%{transform:perspective(400px) rotateX(-10deg)}}
+#caption{position:absolute;bottom:6%;width:100%;left:0;font:italic clamp(17px,3vmin,25px) Georgia;letter-spacing:-.03em;text-transform:none}
+#action,#back{background:#ae354f;color:white;border-radius:40px;padding:17px 26px;box-shadow:0 4px #86223c;letter-spacing:1.4px}
+#back{background:#fff9f3;color:#922b44;box-shadow:0 4px #eeb5b5;padding:17px}
+nav{display:flex;gap:12px;margin:10px 0 22px}
+footer{font-size:10px;color:#985566}
+.deco{position:absolute;font:italic 66px Georgia;color:#cc4e6b;transform:rotate(-18deg);pointer-events:none}
+#note{position:absolute;inset:0;display:grid;place-content:center;background:#fff6eb;color:#aa314f;font:italic clamp(17px,3vmin,26px)/1.35 Georgia;padding:7%;letter-spacing:0;text-transform:none;white-space:pre-line}
+#note:empty{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Landscape book and folded paper stage */
+#stage{width:min(94vw,103svh,820px);aspect-ratio:1.54;perspective:1500px;margin:22px 0 28px}
+#book,#stage.open #book{transform-style:preserve-3d;transition:transform .5s,width .6s,height .6s;transform:rotateX(calc(17deg + var(--pitch,0deg))) rotateY(calc(-10deg + var(--yaw,0deg))) rotateZ(-4deg);width:87%;height:78%;box-shadow:none}
+#cover,#spread:before,#floor,#note{box-shadow:0 2px #fffcf1,0 4px #c4ab97,0 7px #fffaee,0 8px #c6b19f,0 12px #fffdf5,0 17px #145679,0 24px 18px #552f4044,0 42px 45px #56293733}
+#cover{border-radius:8px 16px 16px 8px;box-sizing:border-box;border:2px solid #4086a5;font-size:clamp(29px,min(8vw,7svh),66px)}
+#cover:before{content:"";position:absolute;inset:0;background:linear-gradient(#ffffff47,#13405b55 4%,transparent 8%),linear-gradient(100deg,#001f4444,transparent 35%,#ffffff45 50%,transparent 68%)}
+#cover span{transform:rotate(2deg);text-shadow:0 2px #175471,0 4px 6px #053b67}
+#stage.open #book{width:89%;height:87%;transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg))}
+.open #spread{background:none;border:none;overflow:visible;transform-style:flat;perspective:1600px}
+#spread:before,#floor{content:"";position:absolute;width:100%;left:0;border:6px solid #fffaf0;border-radius:7px;box-sizing:border-box}
+#spread:before{top:0;height:55%;background:linear-gradient(transparent 65%,#482c422b),radial-gradient(#fff8 1.5px,transparent 2px) 0 0/25px 25px,var(--sky);transform-origin:bottom;transform:rotateX(17deg);border-bottom:none;box-shadow:0 -5px #18658a,0 -2px 22px #552f4033}
+#floor{top:55%;height:64%;transform-origin:top;transform:rotateX(55deg);border-top:none}
+#scene{inset:9% 6% auto;width:88%;height:80%;overflow:hidden;z-index:2}
+#pair{animation:rise .56s .38s both;transform-origin:50% 75%}
+@keyframes rise{0%,10%{transform:perspective(650px) rotateX(89deg);opacity:0}40%{opacity:1}78%{transform:perspective(650px) rotateX(-9deg)}100%{transform:rotateX(0deg)}}
+#caption{bottom:12%;z-index:3;transform:rotateX(18deg);font-weight:bold;color:#472b40}
+#note:not(:empty){transform:translateZ(75px) rotateZ(-2deg);border:6px solid white;outline:1px dashed #d98991;outline-offset:-14px;overflow:auto}
+#spread:has(#note:not(:empty)) :is(#scene,#floor,#caption),#spread:has(#note:not(:empty)):before{display:none}
+@media(max-width:600px){
+#stage{aspect-ratio:1.1;perspective:1150px}
+#book{height:65%;width:94%}
+#stage.open #book{width:91%;height:94%}
+#cover{font-size:10vw}
+#note{font-size:clamp(14px,4.4vw,21px);padding:8%}
+#caption{bottom:11%}
+}
+@media(prefers-reduced-motion:reduce){#pair,#book{animation:none;transition:none}}
